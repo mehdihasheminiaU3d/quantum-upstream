@@ -25,6 +25,13 @@ namespace Quantum {
 #endif
 
       Quantum.Input i = new Quantum.Input();
+      
+      //---
+      var direction = new Vector3();
+      direction.x = UnityEngine.Input.GetAxisRaw("Horizontal");
+      direction.z = UnityEngine.Input.GetAxisRaw("Vertical");
+      i.MyDirection = direction.ToFPVector3();
+      //---
       callback.SetInput(i, DeterministicInputFlags.Repeatable);
     }
   }

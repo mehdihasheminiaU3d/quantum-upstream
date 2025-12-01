@@ -15,7 +15,7 @@ MonoBehaviour:
   AppSettings:
     AppIdRealtime: 
     AppIdFusion: 
-    AppIdQuantum: 
+    AppIdQuantum: aa7a1636-7a30-4061-9513-914b1791f36d
     AppIdChat: 
     AppIdVoice: 
     AppVersion: 
