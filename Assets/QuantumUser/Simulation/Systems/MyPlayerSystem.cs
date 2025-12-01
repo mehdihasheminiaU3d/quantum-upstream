@@ -6,6 +6,12 @@ namespace Quantum
     {
         public override void Update(Frame frame, ref Filter filter)
         {
+            var playerIndex = (int)filter.PlayerLink->Player;
+            if (playerIndex < 0 || playerIndex >= Input.MAX_COUNT)
+            {
+                return;
+            }
+            
             Input* input = frame.GetPlayerInput(filter.PlayerLink->Player);
             filter.PhysicsBody->AddForce(input->MyDirection * 10);
         }

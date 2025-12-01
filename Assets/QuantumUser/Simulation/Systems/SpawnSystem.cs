@@ -1,3 +1,5 @@
+using System;
+
 namespace Quantum
 {
     using Photon.Deterministic;
@@ -6,6 +8,12 @@ namespace Quantum
     {
         public override void Update(Frame frame, ref Filter filter)
         {
+            var playerIndex = (int)filter.PlayerLink->Player;
+            if (playerIndex < 0 || playerIndex >= Input.MAX_COUNT)
+            {
+                return;
+            }
+            
             var input = frame.GetPlayerInput(filter.PlayerLink->Player);
             if (input->SpawnRequested)
             {
@@ -15,8 +23,14 @@ namespace Quantum
 
         private void SpawnEntity(Frame frame, ref Filter filter)
         {
-            var playerData = frame.GetPlayerData(filter.PlayerLink->Player);
-            var newEntity = frame.Create(playerData.PlayerAvatar);
+            // Spawn a dedicated crate prototype by its EntityPrototype Guid
+            if (!AssetGuid.TryParse("14850F6F9DD84CE1", out var crateGuid, includeBrackets: false))
+            {
+                return;
+            }
+
+            var cratePrototype = new AssetRef<EntityPrototype>(crateGuid);
+            var newEntity = frame.Create(cratePrototype);
             var sourceTransform = frame.Unsafe.GetPointer<Transform3D>(filter.Entity);
             var spawnedTransform = frame.Unsafe.GetPointer<Transform3D>(newEntity);
 
