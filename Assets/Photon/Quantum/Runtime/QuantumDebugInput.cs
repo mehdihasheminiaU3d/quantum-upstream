@@ -10,6 +10,8 @@ namespace Quantum {
     private void OnEnable() {
       QuantumCallback.Subscribe(this, (CallbackPollInput callback) => PollInput(callback));
     }
+    
+    private static bool _spawnRequested;
 
     /// <summary>
     /// Set an empty input when polled by the simulation.
@@ -31,8 +33,18 @@ namespace Quantum {
       direction.x = UnityEngine.Input.GetAxisRaw("Horizontal");
       direction.z = UnityEngine.Input.GetAxisRaw("Vertical");
       i.MyDirection = direction.ToFPVector3();
+      i.SpawnRequested = _spawnRequested;
+      _spawnRequested = false;
+      
       //---
       callback.SetInput(i, DeterministicInputFlags.Repeatable);
+    }
+    
+    /// <summary>
+    /// Request a one-time spawn action to be sent with the next input poll.
+    /// </summary>
+    public static void RequestSpawn() {
+      _spawnRequested = true;
     }
   }
 }
