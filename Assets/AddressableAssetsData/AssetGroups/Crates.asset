@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Crates
+  m_EditorClassIdentifier: 
+  m_GroupName: Crates
+  m_GUID: 2b5d894b007837f44882c4272c0bcdd8
+  m_SerializeEntries:
+  - m_GUID: 89bf37f05378e97478338095fae3e350
+    m_Address: Assets/QuantumUser/Simulation/Prefabs/CrateEntityPrototype.qprototype
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - quantum-prototypes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb3a7e9e04bb5ef49b9a87f3061055f9
+    m_Address: Assets/QuantumUser/Simulation/Prefabs/Crate.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - quantum-prototypes
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: df4c0273b3bbe7e42a4148c8f39fbd58, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: c1c169c0dadfe0c4fb33743ef31c982e, type: 2}
+    - {fileID: 11400000, guid: bc0d1d2eb1d737145aa233775c494179, type: 2}

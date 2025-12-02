@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Trees
+  m_EditorClassIdentifier: 
+  m_GroupName: Trees
+  m_GUID: c0276ee5b11fb694ba881140914e377a
+  m_SerializeEntries:
+  - m_GUID: a1c162eaf448a4a4fbd1aa09883fa1fc
+    m_Address: Assets/QuantumUser/Simulation/Prefabs/TreeEntityPrototype.qprototype
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - quantum-prototypes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aab3ba53d6866184b8eae06410f58721
+    m_Address: Assets/QuantumUser/Simulation/Prefabs/Tree.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - quantum-prototypes
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: df4c0273b3bbe7e42a4148c8f39fbd58, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 7c64391afbee08b43aade6c3c477ed3c, type: 2}
+    - {fileID: 11400000, guid: 7a68448c67c31fc4388ece660d067c2e, type: 2}
