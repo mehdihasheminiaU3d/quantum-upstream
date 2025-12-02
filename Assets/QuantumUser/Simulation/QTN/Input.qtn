@@ -2,4 +2,5 @@ input
 {
     FPVector3 MyDirection;
     bool SpawnRequested;
+    AssetRef<EntityPrototype> SpawnPrototype;
 }

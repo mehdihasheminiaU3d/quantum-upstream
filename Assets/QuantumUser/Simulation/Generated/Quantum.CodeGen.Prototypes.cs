@@ -54,10 +54,12 @@ namespace Quantum.Prototypes {
   public unsafe partial class InputPrototype : StructPrototype {
     public FPVector3 MyDirection;
     public QBoolean SpawnRequested;
+    public AssetRef<EntityPrototype> SpawnPrototype;
     partial void MaterializeUser(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context);
     public void Materialize(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context = default) {
         result.MyDirection = this.MyDirection;
         result.SpawnRequested = this.SpawnRequested;
+        result.SpawnPrototype = this.SpawnPrototype;
         MaterializeUser(frame, ref result, in context);
     }
   }

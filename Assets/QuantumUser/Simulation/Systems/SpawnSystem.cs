@@ -17,20 +17,21 @@ namespace Quantum
             var input = frame.GetPlayerInput(filter.PlayerLink->Player);
             if (input->SpawnRequested)
             {
-                SpawnEntity(frame, ref filter);
+                SpawnEntity(frame, ref filter, input);
             }
         }
 
-        private void SpawnEntity(Frame frame, ref Filter filter)
+        private void SpawnEntity(Frame frame, ref Filter filter, Quantum.Input* input)
         {
             // Spawn a dedicated crate prototype by its EntityPrototype Guid
-            if (!AssetGuid.TryParse("14850F6F9DD84CE1", out var crateGuid, includeBrackets: false))
+            // if (!AssetGuid.TryParse("14850F6F9DD84CE1", out var crateGuid, includeBrackets: false))
+            var prototype = input->SpawnPrototype;
+            if (prototype.IsValid == false)
             {
                 return;
             }
 
-            var cratePrototype = new AssetRef<EntityPrototype>(crateGuid);
-            var newEntity = frame.Create(cratePrototype);
+            var newEntity = frame.Create(prototype);
             var sourceTransform = frame.Unsafe.GetPointer<Transform3D>(filter.Entity);
             var spawnedTransform = frame.Unsafe.GetPointer<Transform3D>(newEntity);
 
